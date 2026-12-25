@@ -1,0 +1,6 @@
+# Pro phase 1–4 development checkpoint
+
+- Separate Supabase schema `supabase/pro_catalogue.sql` prepared, not provisioned or executed. Email/password authentication and session wiring still require a separate confirmed project; no client credentials. Explicit scoped grants even for Master Admin, read-only authenticated role/catalogue access; no self-grants or anonymous reads. Test in isolated project before any real deployment.
+- Offline demo role selector and scoped fictional polling-centre directory. Master sees both demo segments, Admin/Operator only A. Role switch is not authentication. Search works on public centre metadata, not individual voter records. Operator cannot preview import; Admin cannot preview out-of-scope rows.
+- Strict seven-column CSV sample preview (state/election/LS/VS/sector/part/centre). It validates multiple scopes and duplicate part keys, does not persist anything. Android document picker now offers bounded CSV preview and saves scoped fictional catalogue CSV for Master/Admin. Phone behavior unverified. Excel parsing and PDF OCR still pending.
+- Next: real secure Supabase session read, role-based menu separation, real scoped public directory staged publication and Excel/PDF intake, then one batched APK test. Preserve offline demo and manual CI. No paid resources or existing repository changes.

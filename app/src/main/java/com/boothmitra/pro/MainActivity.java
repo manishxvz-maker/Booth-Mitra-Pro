@@ -35,7 +35,7 @@ public final class MainActivity extends Activity {
     private Button exportFile;
     private ProWorkspace.Role pickerRole;
     private final DemoRoundReport report = DemoRoundReport.example();
-    private static final int CREATE_PDF = 301, OPEN_CSV=302, CREATE_CSV=303;
+    private static final int CREATE_PDF = 301, OPEN_CSV=302, CREATE_CSV=303, CREATE_REVIEW_PDF=304;
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         ScrollView scroll = new ScrollView(this);
@@ -84,6 +84,12 @@ public final class MainActivity extends Activity {
             i.putExtra(Intent.EXTRA_TITLE, "Booth-Mitra-Pro-DEMO.pdf");
             startActivityForResult(i, CREATE_PDF);
         }); root.addView(savePdf);
+        Button reviewSheet = new Button(this); reviewSheet.setText("A4 दस्तावेज़ समीक्षा शीट (डेमो) ");
+        reviewSheet.setOnClickListener(v -> {
+            Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT); i.setType("application/pdf");
+            i.addCategory(Intent.CATEGORY_OPENABLE); i.putExtra(Intent.EXTRA_TITLE,"Pro-DEMO-Document-Review.pdf");
+            startActivityForResult(i,CREATE_REVIEW_PDF);
+        });root.addView(reviewSheet);
         TextView note = new TextView(this); note.setText("लाइव QR, AI, क्लाउड, सर्वे और Bluetooth प्रिंटिंग बंद हैं। रिपोर्ट में केवल काल्पनिक कुल संख्याएँ हैं।"); root.addView(note);
         scroll.addView(root); setContentView(scroll); show(ConstituencyDemo.SEGMENT_A);
     }
@@ -120,6 +126,9 @@ public final class MainActivity extends Activity {
             finally {pickerRole=null;}
             return;
         }
+        if(request==CREATE_REVIEW_PDF && result==RESULT_OK && data!=null && data.getData()!=null){
+            writeReviewPdf(data);return;
+        }
         if (request != CREATE_PDF || result != RESULT_OK || data == null || data.getData() == null) return;
         PdfDocument document = new PdfDocument();
         PdfDocument.Page page = document.startPage(new PdfDocument.PageInfo.Builder(595,842,1).create());
@@ -137,6 +146,33 @@ public final class MainActivity extends Activity {
         } catch (Exception ex) {
             Toast.makeText(this,"PDF सेव नहीं हुई",Toast.LENGTH_LONG).show();
         } finally { document.close(); }
+    }
+    private void writeReviewPdf(Intent data){
+        final int total=200;
+        PdfDocument document=new PdfDocument();
+        try {
+            for(int index=1;index<=ReviewSheet.pages(total);index++){
+                PdfDocument.Page page=document.startPage(new PdfDocument.PageInfo.Builder(595,842,index).create());
+                Canvas canvas=page.getCanvas(); Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+                paint.setColor(BLUE);paint.setTextSize(20);canvas.drawText("Booth Mitra Pro - Document Review DEMO",28,42,paint);
+                paint.setColor(Color.BLACK);paint.setTextSize(11);canvas.drawText("QA slots only - not voter serials or attendance",28,66,paint);
+                canvas.drawText("Page "+index+" | Slots "+ReviewSheet.first(total,index)+" - "+ReviewSheet.last(total,index),28,84,paint);
+                float x=28,y=112,w=53.5f,h=32f;
+                for(int n=ReviewSheet.first(total,index); n<=ReviewSheet.last(total,index);n++){
+                    int offset=n-ReviewSheet.first(total,index),r=offset/ReviewSheet.COLUMNS,c=offset%ReviewSheet.COLUMNS;
+                    float left=x+c*w,top=y+r*h;
+                    paint.setStyle(Paint.Style.STROKE);canvas.drawRect(left,top,left+w,top+h,paint);canvas.drawCircle(left+37,top+17,6,paint);
+                    paint.setStyle(Paint.Style.FILL);paint.setTextSize(10);canvas.drawText(String.valueOf(n),left+6,top+20,paint);
+                }
+                canvas.drawText("Fictional document QA checklist. Not an official voting record.",28,790,paint);
+                document.finishPage(page);
+            }
+            try(OutputStream out=getContentResolver().openOutputStream(data.getData(),"w")){
+                if(out==null)throw new java.io.IOException("Cannot open output");document.writeTo(out);
+            }
+            Toast.makeText(this,"डेमो समीक्षा शीट सेव हुई",Toast.LENGTH_SHORT).show();
+        } catch(Exception ex){Toast.makeText(this,"समीक्षा शीट सेव नहीं हुई",Toast.LENGTH_LONG).show();}
+        finally {document.close();}
     }
     private int dp(int x) { return Math.round(x * getResources().getDisplayMetrics().density); }
 }

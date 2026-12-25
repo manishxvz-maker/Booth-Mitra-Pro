@@ -1,0 +1,42 @@
+name: Pro public centre v1.3 Debug APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and extract reviewed source snapshot
+        run: |
+          echo '58640e16a8a19c2f404a23818dec907835c83d2fc628a3aeae82c0d2a5895eb8  Booth-Mitra-Pro-Public-Centre-v1.3-Source.zip' | sha256sum -c -
+          mkdir combined-pro
+          unzip -q Booth-Mitra-Pro-Public-Centre-v1.3-Source.zip -d combined-pro
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Test and assemble Debug APK
+        working-directory: combined-pro
+        run: |
+          set -o pipefail
+          gradle testDebugUnitTest assembleDebug --no-daemon 2>&1 | tee build-log.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Booth-Mitra-Pro-v1.3-Debug-APK
+          path: combined-pro/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: Pro-build-error-log
+          path: combined-pro/build-log.txt
+          if-no-files-found: ignore
+          retention-days: 3

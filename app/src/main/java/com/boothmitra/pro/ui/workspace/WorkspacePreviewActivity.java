@@ -19,6 +19,7 @@ import android.graphics.Color;
 public final class WorkspacePreviewActivity extends Activity {
     private WorkspaceDesignStore store;
     private LoginThemeStore loginThemes;
+    private MapPresentationStore mapPresentation;
     private String workspace="A";
     private LinearLayout body;
     private boolean master=false;
@@ -37,6 +38,7 @@ public final class WorkspacePreviewActivity extends Activity {
         globalOnly=masterPreviewAllowed&&getIntent().getBooleanExtra("master_global_only",false);
         store=new WorkspaceDesignStore(getSharedPreferences("pro_v17_design_fixture",MODE_PRIVATE));
         loginThemes=new LoginThemeStore(getSharedPreferences("pro_v17_design_fixture",MODE_PRIVATE));
+        mapPresentation=new MapPresentationStore(getSharedPreferences("pro_v17_design_fixture",MODE_PRIVATE));
         String requested=getIntent().getStringExtra("fixture_workspace");
         lockedWorkspace=masterPreviewAllowed&&getIntent().getBooleanExtra("lock_fixture_workspace",false)&&WorkspaceDesign.validWorkspace(requested)&&store.exists(requested);
         if("CANDIDATE".equals(role)){lockedWorkspace=true;workspace="A";}
@@ -83,6 +85,10 @@ public final class WorkspacePreviewActivity extends Activity {
             button("Login रंग — Workspace "+workspace+" override", () -> chooseLoginTheme(2));
             button("Login रंग — वापस default", () -> done(loginThemes.resetOverride(workspace)));
         }
+        button("Function Names / Map Theme",this::editMapPresentation);
+        if(!master)button("Function Names / Map Theme — वापस default",()->done(mapPresentation.resetCandidate("CANDIDATE",workspace)));
+        text("Team map preview: "+mapPresentation.label(workspace,MapPresentation.Label.MAP,"hi")+" / "
+            +mapPresentation.label(workspace,MapPresentation.Label.MAP,"en")+" • "+mapPresentation.theme(workspace).name());
         button("Login UI रंग Preview", () -> previewLogin(loginThemes.effective(workspace)));
         WorkspaceDesign design=store.effective(workspace);
         TextView header=text("Workspace "+workspace+" | Booth Mitra Pro\n"+(store.overridden(workspace)?"Override":"Inherited default"));
@@ -104,6 +110,40 @@ public final class WorkspacePreviewActivity extends Activity {
         addSurveyButton();
         text("यह अलग UI preview है। पुराने SQLite, sync_queue या अन्य स्क्रीन का डेटा नहीं लिखा जाता।");
         setContentView(scroll);
+    }
+    private void editMapPresentation(){
+        final String target=workspace;
+        final String role=master&&masterPreviewAllowed?"MASTER_ADMIN":"CANDIDATE";
+        if(globalOnly||!store.exists(target)||!MapPresentation.canEdit(role,target))return;
+        final MapPresentation.Label[] keys=MapPresentation.Label.values();
+        final android.widget.EditText[] hi=new android.widget.EditText[keys.length],en=new android.widget.EditText[keys.length];
+        LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(20,10,20,12);
+        for(MapPresentation.Label k:keys){
+            TextView t=new TextView(this);t.setText(k.name()+" • Hindi / English");fields.addView(t);
+            hi[k.ordinal()]=new android.widget.EditText(this);en[k.ordinal()]=new android.widget.EditText(this);
+            hi[k.ordinal()].setSingleLine(true);en[k.ordinal()].setSingleLine(true);
+            hi[k.ordinal()].setHint("Hindi");en[k.ordinal()].setHint("English");
+            hi[k.ordinal()].setText(master?mapPresentation.assigned(target,k,"hi"):mapPresentation.label(target,k,"hi"));
+            en[k.ordinal()].setText(master?mapPresentation.assigned(target,k,"en"):mapPresentation.label(target,k,"en"));
+            fields.addView(hi[k.ordinal()]);fields.addView(en[k.ordinal()]);
+        }
+        android.widget.Spinner themes=new android.widget.Spinner(this);
+        themes.setAdapter(new android.widget.ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,MapPresentation.Theme.values()));
+        themes.setSelection((master?mapPresentation.assignedTheme(target):mapPresentation.theme(target)).ordinal());
+        TextView note=new TextView(this);note.setText("Local demo labels only. Public-centre scope and permission checks stay unchanged. Map themes style the controls; map tiles stay standard.");fields.addView(note);fields.addView(themes);
+        ScrollView sc=new ScrollView(this);sc.addView(fields);
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Function Names / Map Theme — "+target)
+            .setView(sc).setNegativeButton("रद्द",null).setPositiveButton("सेव",null).create();
+        dialog.setOnShowListener(unused->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            if(!target.equals(workspace)||!role.equals(master&&masterPreviewAllowed?"MASTER_ADMIN":"CANDIDATE")
+                    ||!store.exists(target)||!MapPresentation.canEdit(role,target)){dialog.dismiss();return;}
+            String[] a=new String[keys.length],b=new String[keys.length];
+            for(int i=0;i<keys.length;i++){a[i]=hi[i].getText().toString();b[i]=en[i].getText().toString();}
+            if(mapPresentation.save(role,target,a,b,MapPresentation.Theme.values()[themes.getSelectedItemPosition()])){
+                dialog.dismiss();done(true);
+            }else Toast.makeText(this,"1–36 letters / numbers / spaces per label",Toast.LENGTH_LONG).show();
+        }));
+        dialog.show();
     }
     private void addSurveyButton(){
         button("अनाम सार्वजनिक मुद्दे सर्वे / Form Builder",()->{

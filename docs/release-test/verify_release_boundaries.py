@@ -17,7 +17,7 @@ assert not re.search(r'\b(storeFile|storePassword|keyPassword|keyAlias)\b',gradl
 m = ET.parse(ROOT/'app/src/main/AndroidManifest.xml').getroot()
 a = '{http://schemas.android.com/apk/res/android}'
 permissions = {n.get(a+'name') for n in m.findall('uses-permission')}
-assert permissions == {'android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT'}
+assert permissions == {'android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.ACCESS_COARSE_LOCATION','android.permission.ACCESS_FINE_LOCATION'}
 app=m.find('application')
 assert app.get(a+'usesCleartextTraffic')=='false' and app.get(a+'allowBackup')=='false'
 assert app.get(a+'name')=='.ProDemoApplication'

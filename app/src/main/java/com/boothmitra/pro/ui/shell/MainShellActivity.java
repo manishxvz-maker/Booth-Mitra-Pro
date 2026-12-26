@@ -272,7 +272,7 @@ public class MainShellActivity extends Activity {
         buildMasterBoxes(masterBoxes);
         roles.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> parent,android.view.View v,int position,long id){
-                role=ProWorkspace.Role.values()[position];search.setText("");renderCatalogue();show(ConstituencyDemo.SEGMENT_A);
+                role=ProWorkspace.Role.values()[position];search.setText("");renderCatalogue();show(ConstituencyDemo.SEGMENT_A);refreshMapLabels();
                 candidateManageTeam.setVisibility(role==ProWorkspace.Role.CANDIDATE?android.view.View.VISIBLE:android.view.View.GONE);
                 boolean masterRole=role==ProWorkspace.Role.MASTER_ADMIN;
                 masterBoxes.setVisibility(masterRole?android.view.View.VISIBLE:android.view.View.GONE);
@@ -387,7 +387,7 @@ public class MainShellActivity extends Activity {
         groups.setVisibility(initialMaster?android.view.View.GONE:android.view.View.VISIBLE);
         status.setVisibility(initialMaster?android.view.View.GONE:android.view.View.VISIBLE);
         candidateManageTeam.setVisibility(role==ProWorkspace.Role.CANDIDATE?android.view.View.VISIBLE:android.view.View.GONE);
-        scroll.addView(root); setContentView(scroll); show(ConstituencyDemo.SEGMENT_A); showSection(0);
+        scroll.addView(root); setContentView(scroll); show(ConstituencyDemo.SEGMENT_A); refreshMapLabels(); showSection(0);
     }
     private void buildMasterBoxes(LinearLayout panel){
         new com.boothmitra.pro.ui.master.MasterDashboardCards(this,()->role==ProWorkspace.Role.MASTER_ADMIN)
@@ -548,6 +548,15 @@ public class MainShellActivity extends Activity {
             try{database.recordCentreAction(role,c,"CENTRE_QR_OPEN");showCentre(c);}catch(RuntimeException e){Toast.makeText(this,"केंद्र QR रिकॉर्ड नहीं खुला",Toast.LENGTH_SHORT).show();}
         }).addOnFailureListener(error->{if(!isFinishing())Toast.makeText(this,"QR scanner उपलब्ध नहीं। Play services जांचें।",Toast.LENGTH_SHORT).show();});
     }
+    @Override protected void onResume(){super.onResume();if(demoAcknowledged)refreshMapLabels();}
+    private String mapLabel(com.boothmitra.pro.workspace.MapPresentation.Label key){
+        com.boothmitra.pro.workspace.MapPresentationStore p=new com.boothmitra.pro.workspace.MapPresentationStore(getSharedPreferences("pro_v17_design_fixture",MODE_PRIVATE));
+        return p.label(com.boothmitra.pro.workspace.MapPresentation.assignedWorkspace(role.name()),key,EntryLanguage.display(savedLanguage()));
+    }
+    private void refreshMapLabels(){
+        if(mapButton!=null){mapButton.setText(mapLabel(com.boothmitra.pro.workspace.MapPresentation.Label.MAP));mapButton.setContentDescription("DEMO public centre: "+mapButton.getText());}
+        if(editPin!=null){editPin.setText(mapLabel(com.boothmitra.pro.workspace.MapPresentation.Label.MANUAL_PIN));editPin.setContentDescription("DEMO public centre: "+editPin.getText());}
+    }
     private void openMap(){
         if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre))return;
         Intent intent=new Intent(this,FieldSurveyMapActivity.class);
@@ -637,7 +646,7 @@ public class MainShellActivity extends Activity {
         LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);
         EditText lat=new EditText(this);lat.setHint("Demo latitude");fields.addView(lat);
         EditText lng=new EditText(this);lng.setHint("Demo longitude");fields.addView(lng);
-        new AlertDialog.Builder(this).setTitle("काल्पनिक केंद्र की location (GPS नहीं)").setView(fields)
+        new AlertDialog.Builder(this).setTitle(mapLabel(com.boothmitra.pro.workspace.MapPresentation.Label.LOCATION)+" • काल्पनिक सार्वजनिक केंद्र").setView(fields)
             .setNegativeButton("रद्द",null).setPositiveButton("सेव",(d,w)->{
                 try{if(role!=approvedRole||selectedCentre!=c)throw new SecurityException();
                     database.savePin(role,c,Double.parseDouble(lat.getText().toString()),Double.parseDouble(lng.getText().toString()));showCentre(c);

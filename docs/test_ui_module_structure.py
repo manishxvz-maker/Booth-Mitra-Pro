@@ -36,3 +36,23 @@ assert 'if(database!=null)database.close()' in shell
 assert 'import com.boothmitra.pro.map.*;' not in (base/'ui/shared/map/FieldSurveyMapActivity.java').read_text()
 assert 'setTextAllCaps(' not in (base/'ui/entry/QrLoginUiPreviewActivity.java').read_text()
 print('PASS: merged lifecycle cleanup, moved map package and Android Button API')
+
+# Map presentation must not bypass existing access checks; live location stays local and foreground.
+w=(base/'ui/workspace/WorkspacePreviewActivity.java').read_text()
+m=(base/'ui/shared/map/FieldSurveyMapActivity.java').read_text()
+assert 'Function Names / Map Theme' in w and 'MapPresentation.canEdit(role,target)' in w
+assert 'mapPresentation.save(role,target' in w and 'globalOnly||!store.exists(target)' in w
+assert 'com.boothmitra.pro.workspace.MapPresentation.assignedWorkspace(role.name())' in shell
+assert 'refreshMapLabels();' in shell and 'if(demoAcknowledged)refreshMapLabels()' in shell
+assert 'if(centre==null){finish();return;}' in m
+assert 'if(!ProWorkspace.canPreviewImport(role)||!ProWorkspace.allowedDemo(role,selected))return;' in m
+assert 'requestPermissions(new String[]' in m and 'if(!visible||map==null||watching)return' in m
+assert 'if(visible&&watching)displayPosition(location)' in m
+assert 'visible=false;stopGps();' in m and 'manager.removeUpdates(listener)' in m
+assert 'lastPosition=null' in m and 'map.getOverlays().remove(ownPosition)' in m
+assert 'Location.distanceBetween' in m and 'straight-line to centre' in m
+assert 'ACCESS_BACKGROUND_LOCATION' not in (r/'app/src/main/AndroidManifest.xml').read_text()
+display=m[m.index('private void displayPosition'):m.index('private void stopGps')]
+assert not any(k in display for k in ('db.','SharedPreferences','sync_queue','savePin','HttpURLConnection'))
+assert 'fresh(lastPosition)' in m and 'GPS signal is stale' in m
+print('PASS: scoped Map settings, explicit public scope, foreground-only GPS, stale-state and cleanup guards')

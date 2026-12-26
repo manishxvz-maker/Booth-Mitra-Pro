@@ -18,9 +18,9 @@ jobs:
           gradle-version: '8.9'
       - name: Verify and extract source
         run: |
-          echo 'ef265c51f0ff9ca4e5f3bdd2c1f2e7aff01339527c26bb462837e88ba8429cf4  Booth-Mitra-Pro-v1.6-FailSafe-Source.zip' | sha256sum -c -
+          echo '38f02e1ff89ada5dc092bd324229a3a37f7e9c4d07eeba15c6d3ef2ceddb5fa7  Booth-Mitra-Pro-v1.6-FailSafe-Fixed-Source.zip' | sha256sum -c -
           mkdir combined-pro
-          unzip -q Booth-Mitra-Pro-v1.6-FailSafe-Source.zip -d combined-pro
+          unzip -q Booth-Mitra-Pro-v1.6-FailSafe-Fixed-Source.zip -d combined-pro
       - name: Migration, fail-safe, backup, dashboard and server tests
         working-directory: combined-pro
         run: |

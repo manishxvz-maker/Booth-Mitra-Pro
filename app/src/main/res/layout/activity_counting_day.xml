@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="काल्पनिक गणना अभ्यास — आधिकारिक परिणाम नहीं" android:textStyle="bold" android:textSize="20sp"/>
+        <EditText android:id="@+id/et_round" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="राउंड संख्या" android:inputType="number"/>
+        <EditText android:id="@+id/et_option_a" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="विकल्प A की कुल संख्या" android:inputType="number"/>
+        <EditText android:id="@+id/et_option_b" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="विकल्प B की कुल संख्या" android:inputType="number"/>
+        <Button android:id="@+id/btn_add_round" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="अभ्यास राउंड जोड़ें"/>
+        <Button android:id="@+id/btn_correct_round" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="मौजूदा अभ्यास राउंड सुधारें"/>
+        <TextView android:id="@+id/tv_rounds_summary" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="hi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booth Mitra Pro — War Room Reference</title><link rel="stylesheet" href="/warroom.css"><script defer src="/warroom_helpers.js"></script><script defer src="/warroom.js"></script></head>
+<body>
+<header><h1>Booth Mitra Pro · War Room</h1><p>DEMO · Local reference only · fictional aggregate snapshots, no real voter or staff records</p></header>
+<main>
+<section class="card" id="connection">
+<h2>Scoped session</h2>
+<form id="login" autocomplete="off">
+<label>Demo workspace <input id="tenant" required pattern="DEMO-[A-Z0-9][A-Z0-9-]{0,47}" placeholder="DEMO-TENANT-A"></label>
+<label>Local session bearer <input id="token" required type="password" minlength="43" maxlength="128" autocomplete="off"></label>
+<div class="buttons"><button type="submit">Open War Room</button><button id="logout" type="button">Clear session</button><button id="refresh" type="button">Refresh</button></div>
+</form><p class="notice" id="message" aria-live="polite">Not connected. Only a provisioned local test session works.</p>
+</section>
+<section class="card"><h2>Aggregate polling status</h2><p id="summary">No snapshot loaded.</p><div id="booths" class="grid"></div></section>
+<section class="card"><h2>Team directory</h2><p>Contacts are opted-in, fictional placeholders only; revoked contacts are hidden.</p><div id="team" class="grid"></div></section>
+<section class="card"><h2>Equipment &amp; document QA alerts</h2><p>Public-equipment/printer report, aggregate data conflict, duplicate QA document. These are not allegations of individual votes.</p>
+<form id="report" hidden><label>Assigned booth <input id="booth" required pattern="DEMO-[A-Z0-9][A-Z0-9-]{0,47}"></label>
+<label>Issue type <select id="kind"><option>MACHINE_FAULT</option><option>AGGREGATE_CONFLICT</option><option>DUPLICATE_DOCUMENT</option></select></label>
+<label>Equipment <select id="equipment"><option>PRINTER</option><option>PUBLIC_EQUIPMENT</option><option>EVM_PUBLIC_FAULT_NOTICE</option><option>NONE</option></select></label>
+<label>Severity <select id="severity"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select></label><button type="submit">Save demo issue</button></form>
+<div id="issues" class="grid"></div></section>
+</main>
+</body></html>

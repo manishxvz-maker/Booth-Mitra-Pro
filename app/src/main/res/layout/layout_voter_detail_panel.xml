@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="मतदान केंद्र विवरण" android:textStyle="bold"/>
+    <TextView android:id="@+id/tv_centre_detail" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <TextView android:id="@+id/tv_centre_location_status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="12sp" android:textColor="#153781" android:background="#EEF2FB" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:visibility="gone"/>
+    <ImageView android:id="@+id/iv_centre_photo" android:layout_width="match_parent" android:layout_height="180dp" android:scaleType="fitCenter" android:contentDescription="सार्वजनिक मतदान केंद्र की फोटो" android:visibility="gone"/>
+</LinearLayout>

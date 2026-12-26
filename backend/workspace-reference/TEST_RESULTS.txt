@@ -1,0 +1,17 @@
+test_400_centre_catalogue_multiple_sector_assignment (test_workspace.WorkspaceTest.test_400_centre_catalogue_multiple_sector_assignment) ... ok
+test_delegation_escalation_and_cross_scope_denied (test_workspace.WorkspaceTest.test_delegation_escalation_and_cross_scope_denied) ... ok
+test_fresh_tenant_and_cross_tenant_access (test_workspace.WorkspaceTest.test_fresh_tenant_and_cross_tenant_access) ... ok
+test_granted_main_operator_invite_quota_and_pending_reservation (test_workspace.WorkspaceTest.test_granted_main_operator_invite_quota_and_pending_reservation) ... ok
+test_hierarchy_multiple_task_operators_and_exact_scope (test_workspace.WorkspaceTest.test_hierarchy_multiple_task_operators_and_exact_scope) ... ok
+test_master_design_per_tenant_and_export_isolation (test_workspace.WorkspaceTest.test_master_design_per_tenant_and_export_isolation) ... ok
+test_master_revision_override_reset_isolation (test_workspace.WorkspaceTest.test_master_revision_override_reset_isolation) ... ok
+test_one_time_invite_concurrent_and_cancellation (test_workspace.WorkspaceTest.test_one_time_invite_concurrent_and_cancellation) ... ok
+test_private_payload_and_fake_role_rejected (test_workspace.WorkspaceTest.test_private_payload_and_fake_role_rejected) ... ok
+test_queue_idempotency_atomic_scope_and_no_cross_tenant_replay (test_workspace.WorkspaceTest.test_queue_idempotency_atomic_scope_and_no_cross_tenant_replay) ... ok
+test_revision_centre_scope_not_silently_reassigned (test_workspace.WorkspaceTest.test_revision_centre_scope_not_silently_reassigned) ... ok
+test_revocation_cascade_and_unredeemed_child (test_workspace.WorkspaceTest.test_revocation_cascade_and_unredeemed_child) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.169s
+
+OK

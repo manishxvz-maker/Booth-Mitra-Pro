@@ -1,0 +1,27 @@
+test_current_role_capability_revocation_replay_and_restart (test_dynamic_policy.DynamicPolicyTests.test_current_role_capability_revocation_replay_and_restart) ... ok
+test_custom_role_capability_and_exact_grant (test_dynamic_policy.DynamicPolicyTests.test_custom_role_capability_and_exact_grant) ... ok
+test_default_deny_missing_assignment_and_unknown_role (test_dynamic_policy.DynamicPolicyTests.test_default_deny_missing_assignment_and_unknown_role) ... ok
+test_global_feature_disabled_no_restore_on_initialize (test_dynamic_policy.DynamicPolicyTests.test_global_feature_disabled_no_restore_on_initialize) ... ok
+test_no_implicit_capability_for_master_name (test_dynamic_policy.DynamicPolicyTests.test_no_implicit_capability_for_master_name) ... ok
+test_old_legacy_audit_and_capability_view_additive (test_dynamic_policy.DynamicPolicyTests.test_old_legacy_audit_and_capability_view_additive)
+Independent SQLite fixture from actual v1.5 schema, no app DB or real records. ... ok
+test_role_disabled_and_live_assignment_change (test_dynamic_policy.DynamicPolicyTests.test_role_disabled_and_live_assignment_change) ... ok
+test_unknown_capability_config_rejects_private_operations (test_dynamic_policy.DynamicPolicyTests.test_unknown_capability_config_rejects_private_operations) ... ok
+test_authenticated_replay_and_audit (test_server.ReferenceTests.test_authenticated_replay_and_audit) ... ok
+test_batch_rollback_on_denied (test_server.ReferenceTests.test_batch_rollback_on_denied) ... ok
+test_boundaries_and_malformed_json (test_server.ReferenceTests.test_boundaries_and_malformed_json) ... ok
+test_concurrent_replay_single_event_and_audit (test_server.ReferenceTests.test_concurrent_replay_single_event_and_audit) ... ok
+test_disabled_and_revoked_and_multiple_sessions (test_server.ReferenceTests.test_disabled_and_revoked_and_multiple_sessions) ... ok
+test_event_conflict_and_duplicate_batch (test_server.ReferenceTests.test_event_conflict_and_duplicate_batch) ... ok
+test_exact_scope_and_candidate_read_only (test_server.ReferenceTests.test_exact_scope_and_candidate_read_only) ... ok
+test_master_also_needs_explicit_scope (test_server.ReferenceTests.test_master_also_needs_explicit_scope) ... ok
+test_non_destructive_schema_and_immutable_logs (test_server.ReferenceTests.test_non_destructive_schema_and_immutable_logs) ... ok
+test_payload_rejection (test_server.ReferenceTests.test_payload_rejection) ... ok
+test_public_aggregate_is_scoped_and_not_personal (test_server.ReferenceTests.test_public_aggregate_is_scoped_and_not_personal) ... ok
+test_revoked_scope_denies_replay (test_server.ReferenceTests.test_revoked_scope_denies_replay) ... ok
+test_unauthorized_missing_or_fake (test_server.ReferenceTests.test_unauthorized_missing_or_fake) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.885s
+
+OK

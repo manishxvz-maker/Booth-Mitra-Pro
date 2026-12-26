@@ -1,0 +1,17 @@
+# Booth Mitra Pro – standalone aggregate dashboard demo
+Open `index.html` locally in a current browser with all sibling files present. No package-manager install, credentials, backend, deployment, live election feed, personal voter information, location data, or telemetry. All six centre labels and changing counts are fictional. The palette is royal blue/gold. This demo is deliberately isolated from the real Android SQLite database and sync queue.
+
+- TV: click **TV वॉल मोड** for a high-contrast wall dashboard with larger values and a local synthetic snapshot every 15 seconds. Toggle the same control to exit. The fixture has nine snapshots and loops; it is not an election feed. Filters already selected are retained.
+- Laptop/mobile: choose a sample क्षेत्र and/or search centre labels or DEMO IDs; the totals, table, and exports reflect the same selection. Empty selections disable export controls. CSV downloads a local aggregate file only.
+- Print/PDF: click **रिपोर्ट प्रिंट / PDF** and choose the browser’s Save as PDF destination. The printer stylesheet shows the current aggregate totals, public sample centre headers, scope and timestamp on an A4 landscape page. Not a PDF voter list or a direct server export.
+- Share: user must click **सारांश साझा करें**. The browser’s native share sheet may offer WhatsApp if installed; otherwise the generated aggregate text is shown for manual copy/paste. No recipient field, chat integration, automatic message, or external URL.
+- Test the model with `node test-model.js` (no external dependencies). Check syntax with `node --check model.js && node --check app.js`.
+
+This is a static local demonstration, not a live backend or authenticated product. Real data ingestion, cloud access, and actual device/host integration are outside this implementation. No personal turnout, caste, political support, household, or contact data is accepted or processed.
+
+Verification: `node test-model.js` passed 18 test groups; `node test-entry.js` passed the dependency-free DOM-contract test exercising initial render, filtered rows and totals, empty state, reset, CSV generation, print invocation, share fallback, and TV timer update/toggle. The Chrome/Chromium executable is unavailable in this build computer; actual rendering, native share sheet, print-to-PDF and responsive device layout were not browser-tested.
+
+## v1.6 stale snapshot demonstration
+The fixture snapshot timestamp changes only when the next local sample is accepted. Screen time is shown separately and the age label is updated every 15 seconds independently of sample changes. After a full minute without a new sample the stale badge appears. Click **डेमो फ़ीड रोकें** to simulate disconnect/pause; the warning appears immediately, the last accepted totals and snapshot time remain unchanged, and manual advancement is disabled. Age continues ticking. Click **डेमो फ़ीड फिर चलाएँ** to resume; the stale badge clears only after the next local fixture sample (TV timer or manual advance). It never shows a real “live” or network-connected status. Reports display fixture and generated timestamps distinctly. This is a deterministic local simulation, not actual server health telemetry; all data remains fictional and aggregate-only.
+
+Verification: `node test-model.js` and `node test-entry.js` include timestamp boundary, fake-clock pause retention, stale badge, resume, lifecycle and CSV/share tests. Actual browser and physical TV verification remain outstanding.

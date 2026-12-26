@@ -1,0 +1,228 @@
+{
+  "method": "Actual Java literal table DDL and mirrored prepareV4 column/index rules using file-based Python SQLite; not Android runtime.",
+  "helper_sha256": "880fa228a32105df8ceaa14a34c1959cf4d5a06e002b035f9cf286fd44c52ddf",
+  "store_sha256": "99c8ef0e864133b40f09c35f930b23714384679419ba4db01ccc6368220e513d",
+  "sqlite": "3.55.0",
+  "fixtures": [
+    {
+      "layout": "legacy",
+      "row_counts_before_after": {
+        "anonymous_responses": [
+          2,
+          2
+        ],
+        "answers": [
+          2,
+          2
+        ],
+        "form_revisions": [
+          2,
+          2
+        ],
+        "question_choices": [
+          2,
+          2
+        ],
+        "questions": [
+          2,
+          2
+        ],
+        "survey_responses": [
+          2,
+          2
+        ],
+        "sync_queue": [
+          2,
+          2
+        ],
+        "untouched": [
+          2,
+          2
+        ],
+        "vote_audit_log": [
+          2,
+          2
+        ]
+      },
+      "total_before_after": [
+        18,
+        18
+      ],
+      "original_sha256_before_after": [
+        "e59873c51fee66df153e78071037de8f968208095f62120bf795d274a67cb40d",
+        "e59873c51fee66df153e78071037de8f968208095f62120bf795d274a67cb40d"
+      ],
+      "v4_copy_sha256": "72e9e767b3483f09a5a3eb9d4214e0a48fc1faaef84e9fc3f741c891261097c2",
+      "old_projected_row_values_sha256_before_after": [
+        "68c7fcb69b0d7efe4f558a4ac937a36ff541898d60ad6e6f6dc4003fed05a3e6",
+        "68c7fcb69b0d7efe4f558a4ac937a36ff541898d60ad6e6f6dc4003fed05a3e6"
+      ],
+      "original_file_unchanged": true,
+      "all_old_values_exact": true,
+      "old_queue_rows_owned_by_new_adapter": 0,
+      "integrity_before_after": [
+        {
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": []
+        },
+        {
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": []
+        }
+      ],
+      "repeat_migration_identical_schema_and_rows": true,
+      "injected_partial_ddl_failure_rolled_back_schema_rows_version3": true
+    },
+    {
+      "layout": "entity",
+      "row_counts_before_after": {
+        "anonymous_responses": [
+          2,
+          2
+        ],
+        "answers": [
+          2,
+          2
+        ],
+        "form_revisions": [
+          2,
+          2
+        ],
+        "question_choices": [
+          2,
+          2
+        ],
+        "questions": [
+          2,
+          2
+        ],
+        "survey_responses": [
+          2,
+          2
+        ],
+        "sync_queue": [
+          2,
+          2
+        ],
+        "untouched": [
+          2,
+          2
+        ],
+        "vote_audit_log": [
+          2,
+          2
+        ]
+      },
+      "total_before_after": [
+        18,
+        18
+      ],
+      "original_sha256_before_after": [
+        "89306f9c2d073cd02922fd350b4175afe6a20e8abcc95c6ea63c2ff700d1426e",
+        "89306f9c2d073cd02922fd350b4175afe6a20e8abcc95c6ea63c2ff700d1426e"
+      ],
+      "v4_copy_sha256": "aa0f0540933dc33f4d4f523cb478d6b5cae20383e308de2e460d880ade583aa7",
+      "old_projected_row_values_sha256_before_after": [
+        "52456b5af04e28a1aa9cd4a5d3ab109de17e66b87d3c4640415081506e8cf49f",
+        "52456b5af04e28a1aa9cd4a5d3ab109de17e66b87d3c4640415081506e8cf49f"
+      ],
+      "original_file_unchanged": true,
+      "all_old_values_exact": true,
+      "old_queue_rows_owned_by_new_adapter": 0,
+      "integrity_before_after": [
+        {
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": []
+        },
+        {
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": []
+        }
+      ],
+      "repeat_migration_identical_schema_and_rows": true,
+      "injected_partial_ddl_failure_rolled_back_schema_rows_version3": true
+    },
+    {
+      "layout": "record",
+      "row_counts_before_after": {
+        "anonymous_responses": [
+          2,
+          2
+        ],
+        "answers": [
+          2,
+          2
+        ],
+        "form_revisions": [
+          2,
+          2
+        ],
+        "question_choices": [
+          2,
+          2
+        ],
+        "questions": [
+          2,
+          2
+        ],
+        "survey_responses": [
+          2,
+          2
+        ],
+        "sync_queue": [
+          2,
+          2
+        ],
+        "untouched": [
+          2,
+          2
+        ],
+        "vote_audit_log": [
+          2,
+          2
+        ]
+      },
+      "total_before_after": [
+        18,
+        18
+      ],
+      "original_sha256_before_after": [
+        "c6f0f460cbeb1df6c1822150dc5e4d18792b6687b2fc4cfdbad3690dc0c8acc7",
+        "c6f0f460cbeb1df6c1822150dc5e4d18792b6687b2fc4cfdbad3690dc0c8acc7"
+      ],
+      "v4_copy_sha256": "3ca9bf6b606a5e0547d81fe0cc1d9eac5b842876a8ea93d40ed67cbd584e4372",
+      "old_projected_row_values_sha256_before_after": [
+        "e3022cd8924420933ef82934ffbaef627695edd0eafd921ca3ff2331a44252f3",
+        "e3022cd8924420933ef82934ffbaef627695edd0eafd921ca3ff2331a44252f3"
+      ],
+      "original_file_unchanged": true,
+      "all_old_values_exact": true,
+      "old_queue_rows_owned_by_new_adapter": 0,
+      "integrity_before_after": [
+        {
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": []
+        },
+        {
+          "integrity": [
+            "ok"
+          ],
+          "foreign_key_violations": []
+        }
+      ],
+      "repeat_migration_identical_schema_and_rows": true,
+      "injected_partial_ddl_failure_rolled_back_schema_rows_version3": true
+    }
+  ],
+  "fixture_dir": "booth-pro-synthetic-run-rxhm4fa5"
+}

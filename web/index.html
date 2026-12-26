@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Booth Mitra Pro | मतदान केंद्र सारांश</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><div class="brandmark" aria-hidden="true">BM</div><div><h1>Booth Mitra Pro</h1><p>मतदान केंद्र · समेकित रिपोर्ट</p></div></div>
+  <div class="demo"><span aria-hidden="true">●</span> काल्पनिक डेमो • कोई लाइव डेटा नहीं</div>
+</header>
+<main>
+<section class="intro">
+  <div><p class="eyebrow">PUBLIC CENTRE SUMMARY</p><h2>केंद्रवार मतदान सारांश</h2><p class="sub">सार्वजनिक केंद्रों के नमूना कुल आँकड़े। कोई व्यक्तिगत मतदाता या संपर्क जानकारी नहीं।</p></div>
+  <div class="intro-actions">
+    <button id="tv" type="button" aria-pressed="false"><span aria-hidden="true">▣</span> TV वॉल मोड</button>
+    <button id="pause-feed" type="button" aria-pressed="false">डेमो फ़ीड रोकें</button>
+  </div>
+</section>
+<section class="controls" aria-label="रिपोर्ट नियंत्रण">
+  <label>क्षेत्र<select id="area"><option value="">सभी क्षेत्र</option><option>क्षेत्र 1</option><option>क्षेत्र 2</option><option>क्षेत्र 3</option></select></label>
+  <label>केंद्र खोजें<input id="query" type="search" placeholder="केंद्र या DEMO ID" autocomplete="off"></label>
+  <div class="control-buttons"><button id="reset" type="button">रीसेट</button><button id="refresh" type="button">अगला डेमो स्नैपशॉट</button></div>
+</section>
+<div class="feed"><span id="scope">सभी क्षेत्र</span><span id="timestamp"></span><span id="rendered-time"></span></div>
+<div class="freshness" id="freshness" role="status" aria-live="polite" data-state="current">
+  <strong id="freshness-badge">डेमो स्नैपशॉट</strong>
+  <span id="last-synced">Last synced — (demo only)</span>
+  <span id="freshness-detail">स्थानीय फ़िक्स्चर — वास्तविक सर्वर या लाइव फ़ीड नहीं।</span>
+</div>
+<section class="cards" aria-label="समेकित संख्या">
+  <article class="card"><span>कुल केंद्र</span><strong id="centre-count">—</strong><small>फ़िल्टर किए गए</small></article>
+  <article class="card"><span>कुल मतदाता (डेमो)</span><strong id="total">—</strong><small>सिर्फ कुल संख्या</small></article>
+  <article class="card"><span>मतदान किए (कुल)</span><strong id="voted">—</strong><small>व्यक्ति की पहचान नहीं</small></article>
+  <article class="card"><span>मतदान शेष (कुल)</span><strong id="pending">—</strong><small>व्यक्ति की सूची नहीं</small></article>
+  <article class="card highlight"><span>मतदान प्रतिशत</span><strong id="percent">—</strong><small>भारित समेकित प्रतिशत</small></article>
+</section>
+<section class="panel">
+  <div class="panel-title"><div><p class="eyebrow">CENTRE BREAKDOWN</p><h2>केंद्रवार रिपोर्ट</h2></div><span class="badge" id="rows-badge">—</span></div>
+  <div class="table-wrap"><table id="centre-table">
+    <caption class="sr-only">काल्पनिक केंद्रवार कुल मतदान रिपोर्ट</caption>
+    <thead><tr><th scope="col">केंद्र / क्षेत्र</th><th scope="col">कुल</th><th scope="col">मतदान</th><th scope="col">शेष</th><th scope="col">प्रतिशत</th></tr></thead>
+    <tbody id="rows"></tbody><tfoot id="totals"></tfoot>
+  </table></div>
+  <p class="empty" id="empty" hidden>इस खोज में कोई नमूना केंद्र नहीं मिला।</p>
+  <div class="actions" aria-label="समेकित रिपोर्ट विकल्प">
+    <button id="csv" type="button">CSV निर्यात</button>
+    <button id="print" class="primary" type="button">रिपोर्ट प्रिंट / PDF</button>
+    <button id="share" type="button">सारांश साझा करें</button>
+  </div>
+  <label id="copy-wrap" hidden>साझा करने के लिए कुल सारांश (मैनुअल कॉपी)<textarea id="copy-text" readonly rows="5"></textarea></label>
+  <p id="notice" role="status" aria-live="polite"></p>
+</section>
+<footer><span>DEMO ONLY · Royal Blue &amp; Gold</span><span>स्थानीय नमूना जानकारी • सर्वर से जुड़ा नहीं</span></footer>
+</main>
+</body>
+</html>

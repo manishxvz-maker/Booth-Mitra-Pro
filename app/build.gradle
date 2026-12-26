@@ -6,11 +6,23 @@ android {
         applicationId 'com.boothmitra.pro'
         minSdk 24
         targetSdk 35
-        versionCode 3
-        versionName '1.2-demo'
+        versionCode 14
+        versionName '1.7.6-source-test'
+        // Both build types remain isolated demo/QA; no production override.
+        buildConfigField 'boolean', 'DEMO_ONLY', 'true'
+        buildConfigField 'boolean', 'LIVE_BACKEND_ENABLED', 'false'
+    }
+    buildFeatures {
+        buildConfig true
     }
     buildTypes {
+        debug {
+            // Standard Android debug signing only; no persisted release key.
+            signingConfig signingConfigs.debug
+        }
         release {
+            // Intentionally unsigned; permanent signer provisioned only after approval.
+            signingConfig null
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -21,4 +33,20 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
-dependencies { testImplementation 'junit:junit:4.13.2' }
+dependencies {
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
+    implementation 'org.osmdroid:osmdroid-android:6.1.20'
+    implementation 'com.google.zxing:core:3.5.3'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+
+// This source has no production identity provider or enforced live authorization.
+// Reject any request to enable production through Gradle properties rather than
+// silently building an apparently authenticated app.
+['DEMO_ONLY': 'true', 'LIVE_BACKEND_ENABLED': 'false'].each { key, expected ->
+    def configured = providers.gradleProperty(key).orNull
+    if (configured != null && configured != expected) {
+        throw new GradleException("Unsupported production configuration: " + key)
+    }
+}

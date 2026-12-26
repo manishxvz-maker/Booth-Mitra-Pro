@@ -1,0 +1,9 @@
+# v1.7.6 local source preparation
+- Based on the organized v1.7.5 source, not the old repository starter.
+- Real Gradle Wrapper, official Gradle v8.9.0 tagged scripts and JAR. JAR SHA-256 matches [official checksums](https://gradle.org/release-checksums/#8-9); distribution pinned to 8.9-bin ZIP and its published SHA-256. The source tag's RC distribution URL was replaced with the final version.
+- Only one manual Debug workflow. It runs the safety/preflight checks, then ./gradlew testDebugUnitTest assembleDebug --no-daemon and uploads Debug APK only. No release signing, keys, automatic build or deployment.
+- Build defaults DEMO_ONLY=true / LIVE_BACKEND_ENABLED=false; unsupported Gradle property overrides fail during configuration. Application process startup and launcher check the flag combination; all three other combinations fail closed.
+- Explicit demo prompt, clear role simulation label, initial Operator (not Master Admin). Internal workspace preview gets a validated demo role; Candidate cannot flip to Master inside the workspace preview. These are UI and fixture checks, NOT production login or server-side authorization. Never treat locally chosen role as verified identity.
+- Production prerequisites: authenticated server identity, server-issued short-lived session, exact tenant/area/capability validation independent of client role labels, revocation, access- and data-isolation tests. Do not allow real personal data into the test APK; no actual backend/credential configured.
+- Existing SQLite helpers, queue/audit schemas, War Room and web reference source unchanged.
+- Repository remains unchanged and Public at user's instruction. No remote commit/build; owner must authorize a future commit. Keep previous ZIPs/workflows in recoverable commit history rather than active build paths.

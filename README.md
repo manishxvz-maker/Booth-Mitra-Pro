@@ -1,9 +1,27 @@
-# Booth Mitra Pro — isolated Android starter
+# Booth Mitra Pro v1.7.6-source-test
+Isolated app ID com.boothmitra.pro. Private test source snapshot, not production
+deployment or a signed production APK. The Android app remains a fictional offline
+public-centre, neutral forms and general document QA preview. New workspace
+design controls open via Candidate Workspace / Design in MainActivity.
+See docs/V17_SCOPE.md, docs/NEUTRAL_SURVEY_V17.md and prior V16_SCOPE.md.
+Android JDK 17 / pinned Gradle 8.9: ./gradlew testDebugUnitTest assembleDebug. Windows: gradlew.bat testDebugUnitTest assembleDebug.
+The static web dashboard and separate loopback aggregate/reference backends
+remain disconnected from real user accounts. Booth-Mitra and Sip-Up are
+independent; no real voter data or signing credentials are included.
 
-Separate application ID `com.boothmitra.pro`. Java, Android SDK 35, AGP 8.7.2, Gradle 8.9, JDK 17. A small fictional parliamentary/assembly/part catalogue shows one authorized demo segment and rejects the other; repeated part numbers have distinct full paths.
+Additive queue patch: docs/V171_SAFE_QUEUE.md. Run sh docs/queue-test/run.sh.
 
-The original `Booth-Mitra-Pro-Final-Complete.zip` is preserved in the repository as reference. Its proposed modules are not represented as verified: QR trusts local payloads, external keys would be embedded into the APK, and live data scoping needs review. This starter has no Internet permission, credentials or real voter records. No production endpoint, sync, or real QR is enabled. No old Booth Mitra or Sip-Up code is modified.
+Release preparation and no-key policy: docs/RELEASE_CHECKLIST.md.
 
-Build locally: `gradle testDebugUnitTest assembleDebug`. GitHub Actions workflow is manual only and should be run after checking free capacity. Android toolchain and phone verification are still required.
+UI grouping / release audit: docs/AUDIT_RELEASE.md. Both build types are demo-only.
 
-The first review batch adds a fictional aggregate round summary and user-selected A4 PDF export. See `docs/PRO_MODULE_AUDIT.md` for source audit findings and verification limits.
+Phone feedback patch: docs/V173_UI_FEEDBACK.md. The v1.7.5 source archive built successfully in run 51919656664; the organized tree has not yet been built.
+
+War Room reference: docs/V174_WAR_ROOM.md. Phone view is offline; the web reference is loopback-only.
+
+Safe additive War Room add-on adaptation: docs/V175_ADDON_MERGE.md. No actual electorate or live feeds.
+
+Canonical source: app/, backend/, web/, docs/, supabase/ and root Gradle files.
+One manual workflow: .github/workflows/build-pro-demo.yml. Older source ZIPs are historical snapshots, not the build input.
+
+New guardrails (v1.7.6): explicit demo consent before opening, Operator default, process-wide demo boundary, no production auth or live backend. See docs/V176_DEMO_GUARDRAILS.md.

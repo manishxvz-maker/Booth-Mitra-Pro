@@ -9,7 +9,7 @@ import java.util.Set;
 
 /** Offline fixture for public polling-centre directory. Role switch is a demo, not login. */
 public final class ProWorkspace {
-    public enum Role { MASTER_ADMIN, ADMIN, OPERATOR }
+    public enum Role { MASTER_ADMIN, ADMIN, OPERATOR, CANDIDATE }
     public static final String HEADER="state,election,lok_sabha,vidhan_sabha,sector,part,centre";
     public static final String DEMO_CSV=HEADER+"\nDEMO-ST,DEMO-2026,DEMO-LS,DEMO-VS-A,SECTOR-1,1,काल्पनिक केंद्र A\nDEMO-ST,DEMO-2026,DEMO-LS,DEMO-VS-B,SECTOR-1,1,काल्पनिक केंद्र B";
     private ProWorkspace() {}

@@ -1,0 +1,4 @@
+# UI module integration candidate
+Base: 2637e61161de6d4908f91188bef088c13ec3b125. Original MainActivity preserved except additive module controls, public centre detail display, and extraction of bounded CSV preview into independently written MultiSourceDataImporter. v1.2 ZIP not available; no original importer claimed.
+Three XML layouts are adapted for neutral fictional demonstration, not copied verbatim. Counting Day opens a local fictional aggregate practice screen, rejects duplicate rounds, and requires confirmation before correcting. No network or persistent storage. Help banner is local only; no emergency dispatched. QR remains disabled. No person-level attendance, preferences or voter-profile fields are activated.
+Printer, OMR, Gemini and n8n source archives remain reference material; no live connections. Existing A4 document-review PDF remains available. No CI or Android device test was run.

@@ -4,7 +4,7 @@ from xml.etree import ElementTree as ET
 import re
 ROOT=Path(__file__).resolve().parents[1]
 JAVA=ROOT/'app/src/main/java/com/boothmitra/pro'
-s=(JAVA/'MainActivity.java').read_text()
+s=(JAVA/'ui/shell/MainShellActivity.java').read_text()+'\n'+(JAVA/'ui/common/DashboardBannerUi.java').read_text()+'\n'+(JAVA/'ui/common/DashboardTabsUi.java').read_text()+'\n'+(JAVA/'ui/entry/LoginScreenUi.java').read_text()
 xml=ET.parse(ROOT/'app/src/main/res/layout/activity_main.xml')
 ids={v.get('{http://schemas.android.com/apk/res/android}id','').split('/')[-1] for v in xml.getroot().iter()}
 ids.discard('')
@@ -24,8 +24,11 @@ assert 'dataBadge.setText("DEMO • Local DB • "+authorized.size()' in s
 assert 'DEMO ONLY • कोई वास्तविक मतदाता रिकॉर्ड नहीं' not in s
 assert 'DemoBoundary.requireIsolated(BuildConfig.DEMO_ONLY, BuildConfig.LIVE_BACKEND_ENABLED)' in s
 assert 'private ProWorkspace.Role role = ProWorkspace.Role.OPERATOR;' in s
-assert 'roles.setSelection(ProWorkspace.Role.OPERATOR.ordinal())' in s
-assert 'डेमो शुरू करें' in s and 'वास्तविक login नहीं' in s
+assert 'roles.setSelection(role.ordinal())' in s
+assert 'DemoEntryRouter.choice(n)' in s
+assert 'R.id.login_demo' in s and 'वास्तविक login नहीं' in s
+assert '@string/login_demo_text' in (ROOT/'app/src/main/res/layout/activity_login.xml').read_text()
+assert 'डेमो शुरू करें' in (ROOT/'app/src/main/res/values/login_strings.xml').read_text()
 detail=(JAVA/'ui/VoterDetailPanel.java').read_text()
 assert 'locationBadge.setText(absent?"लोकेशन: —"+suffix:"लोकेशन: "+value)' in detail
 assert 'locationBadge.setVisibility(allowed?View.VISIBLE:View.GONE)' in detail
@@ -43,7 +46,7 @@ assert 'view.setClickable(false)' in photo and 'view.setOnClickListener(null)' i
 assert 'content://' in photo and 'ACTION_VIEW' not in photo
 assert 'report.display().split("\\n")' in s
 assert 'report.split("\\n")' in (JAVA/'AggregateA4Print.java').read_text()
-war=(JAVA/'warroom/WarRoomPreviewActivity.java').read_text()
+war=(JAVA/'ui/shared/warroom/WarRoomPreviewActivity.java').read_text()
 assert 'store.updateIssueStatus(role,scope,issue.id,issue.revision,issue.updatedAt,next)' in war
 assert 'currentScope!=scope' in war and 'BoothTurnoutStatus' in war and 'maskedContact()' in war
 print('UI grouping smoke passed: six tabs, short Print/admin separation and compact honest status, eight XML actions, print/scan/workspace/status wiring, picker/QR guards, photo view-only')

@@ -23,12 +23,33 @@ assert app.get(a+'usesCleartextTraffic')=='false' and app.get(a+'allowBackup')==
 assert app.get(a+'name')=='.ProDemoApplication'
 java_root=ROOT/'app/src/main/java/com/boothmitra/pro'
 assert 'DemoBoundary.requireIsolated(BuildConfig.DEMO_ONLY, BuildConfig.LIVE_BACKEND_ENABLED)' in (java_root/'ProDemoApplication.java').read_text()
-main=(java_root/'MainActivity.java').read_text()
-assert main.index('DemoBoundary.requireIsolated')<main.index('openDemo();')<main.index('database=new VoterDatabaseHelper')
+main=(java_root/'ui/shell/MainShellActivity.java').read_text()
+create=main[main.index('public void onCreate(Bundle saved)'):main.index('private String savedLanguage')]; assert create.index('DemoBoundary.requireIsolated')<create.index('openDemo();')
+entry=main[main.index('private void openDemo()'):];assert entry.index('DemoBoundary.requireIsolated')<entry.index('database=new VoterDatabaseHelper')
 assert 'role = ProWorkspace.Role.OPERATOR;' in main
-assert 'setCancelable(false)' in main and 'डेमो शुरू करें' in main
-assert 'masterPreviewAllowed && state.getBoolean' in (java_root/'workspace/WorkspacePreviewActivity.java').read_text()
-assert 'if(!masterPreviewAllowed && !"CANDIDATE".equals(role))' in (java_root/'workspace/WorkspacePreviewActivity.java').read_text()
+login = ET.parse(ROOT/'app/src/main/res/layout/activity_login.xml').getroot()
+fields = {n.get(a+'id','').split('/')[-1]: n for n in login.iter() if n.get(a+'id')}
+entryui=read('app/src/main/java/com/boothmitra/pro/ui/entry/LoginScreenUi.java')
+assert 'showLoginPreview();' in main and 'setContentView(R.layout.activity_login)' in entryui
+assert 'login_demo).setOnClickListener(v->demo.run())' in entryui and 'this::chooseDemoRole' in main
+assert fields['login_status'].get(a+'text')=='@string/login_status_text'
+assert 'DEMO ONLY' in read('app/src/main/res/values/login_strings.xml')
+assert 'DEMO ONLY' in read('app/src/main/res/values-en/login_strings.xml')
+for name in ('login_id', 'login_password', 'login_submit', 'login_qr'):
+    assert fields[name].get(a+'enabled') == 'false', name
+    assert not re.search(r'R\.id\.'+re.escape(name)+r'\b',main), name
+for name in ('login_id','login_password'):
+    assert fields[name].get(a+'saveEnabled') == 'false'
+    assert fields[name].get(a+'importantForAutofill') == 'no'
+assert 'login_fingerprint' not in fields
+assert fields['login_fingerprint_note'].get(a+'text')=='@string/login_biometric_note'
+assert fields['login_demo'].get(a+'text')=='@string/login_demo_text'
+assert 'डेमो शुरू करें' in read('app/src/main/res/values/login_strings.xml')
+assert 'showFirstSplash();' in main and 'showLanguageChooser();' in main
+assert 'EntryLanguage.destination(savedLanguage())' in main
+assert 'getBoolean("demo_acknowledged", false)' in main
+assert 'masterPreviewAllowed && (lockedWorkspace || globalOnly || state.getBoolean' in (java_root/'ui/workspace/WorkspacePreviewActivity.java').read_text()
+assert 'if(!masterPreviewAllowed && !"CANDIDATE".equals(role))' in (java_root/'ui/workspace/WorkspacePreviewActivity.java').read_text()
 assert "providers.gradleProperty(key).orNull" in gradle
 assert "throw new GradleException" in gradle
 assert [n.get(a+'name') for n in app.findall('activity') if n.get(a+'exported')=='true']==['.MainActivity']

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:fillViewport="true" android:background="#F1F5FC">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="64dp" android:layout_height="64dp" android:gravity="center"
+            android:background="@drawable/login_brand_badge" android:text="BM" android:textSize="25sp"
+            android:textColor="#153781" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:layout_marginTop="16dp" android:text="Choose Language" android:textColor="#153781"
+            android:textSize="26sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="भाषा चुनें" android:textColor="#253653" android:textSize="20sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:layout_marginTop="8dp" android:text="Select your preferred language / अपनी भाषा चुनें"
+            android:textSize="14sp" android:textColor="#56647D"/>
+        <Button android:id="@+id/language_hindi" android:layout_width="match_parent" android:layout_height="64dp"
+            android:layout_marginTop="30dp" android:background="@drawable/login_primary" android:backgroundTint="@null"
+            android:text="हिंदी  •  Hindi" android:textAllCaps="false" android:textColor="#FFFFFF"
+            android:textStyle="bold" android:textSize="18sp"/>
+        <Button android:id="@+id/language_english" android:layout_width="match_parent" android:layout_height="64dp"
+            android:layout_marginTop="12dp" android:background="@drawable/login_card" android:backgroundTint="@null"
+            android:text="English  •  अंग्रेज़ी" android:textAllCaps="false" android:textSize="18sp"
+            android:textColor="#153781" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:layout_marginTop="20dp" android:text="You can change this later. / बाद में भाषा बदल सकते हैं।"
+            android:textSize="12sp" android:textColor="#56647D"/>
+        <Button android:id="@+id/language_cancel" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:visibility="gone" android:layout_marginTop="8dp" android:text="Back / वापस"
+            android:textAllCaps="false" android:background="@android:color/transparent" android:textColor="#153781"/>
+    </LinearLayout>
+</ScrollView>

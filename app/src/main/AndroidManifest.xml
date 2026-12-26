@@ -7,13 +7,18 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <application android:name=".ProDemoApplication" android:allowBackup="false" android:label="@string/app_name" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
         <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui" />
-        <activity android:name=".map.FieldSurveyMapActivity" android:exported="false" />
-        <activity android:name=".survey.NeutralSurveyActivity" android:exported="false" />
-        <activity android:name=".workspace.WorkspacePreviewActivity" android:exported="false" />
-        <activity android:name=".CountingDayActivity" android:exported="false" />
-        <activity android:name=".ReviewScanActivity" android:exported="false" />
-        <activity android:name=".PrinterTestActivity" android:exported="false" />
-        <activity android:name=".warroom.WarRoomPreviewActivity" android:exported="false" />
+        <activity android:name=".ui.shared.map.FieldSurveyMapActivity" android:exported="false" />
+        <activity android:name=".ui.shared.survey.NeutralSurveyActivity" android:exported="false" />
+        <activity android:name=".ui.workspace.WorkspacePreviewActivity" android:exported="false" />
+        <activity android:name=".ui.shared.reports.CountingDayActivity" android:exported="false" />
+        <activity android:name=".ui.shared.scan.ReviewScanActivity" android:exported="false" />
+        <activity android:name=".ui.shared.print.PrinterTestActivity" android:exported="false" />
+        <activity android:name=".ui.shared.warroom.WarRoomPreviewActivity" android:exported="false" />
+        <activity android:name=".ui.candidate.CandidateTeamManagementPreviewActivity" android:exported="false" />
+        <activity android:name=".ui.master.MasterDiagnosticsPreviewActivity" android:exported="false" />
+        <activity android:name=".ui.master.MasterCandidatePreviewActivity" android:exported="false" />
+        <activity android:name=".ui.entry.LoginOtpPreviewActivity" android:exported="false" />
+        <activity android:name=".ui.entry.QrLoginUiPreviewActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

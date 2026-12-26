@@ -1,10 +1,10 @@
-name: Pro isolated debug APK
+name: Pro manual Debug APK
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  build:
+  debug:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,10 +13,40 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Synthetic migration, queue and workspace preflight
+        run: |
+          python docs/release-test/verify_release_boundaries.py
+          python docs/test_ui_grouping.py
+          python docs/test_ui_module_structure.py
+          python docs/test_entry_flow.py
+          python docs/test_qr_entry_preview.py
+          python docs/test_login_error_otp_preview.py
+          python docs/test_login_to_master_route.py
+          python docs/test_master_dashboard.py
+          python docs/test_master_diagnostics.py
+          python docs/test_master_menu_map.py
+          sh docs/test_login_theme.sh
+          sh docs/workspace-test/run_team_enrollment.sh
+          sh docs/release-test/test_demo_boundary.sh
+          sh docs/warroom-addon-test/run.sh
+          sh docs/queue-test/run.sh
+          python docs/queue-test/verify_migration_copy.py
+          python docs/sqlite-prototype/test_v4_preservation.py
+          python docs/sqlite-prototype/test_v16_failsafe.py
+          sh docs/workspace-test/run.sh
+          java docs/TestNeutralSurvey.java .
+          python docs/test_survey_schema.py
+          (cd backend/workspace-reference && python -m unittest discover -s tests -v)
+          (cd backend/aggregate-reference && python -m unittest discover -s tests -v)
+          (cd web && node test-model.js && node test-entry.js && node --check warroom.js)
+      - name: Android Debug build only
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleDebug --no-daemon
+      - name: Upload only Debug APK
+        uses: actions/upload-artifact@v4
         with:
-          gradle-version: '8.9'
-      - run: gradle testDebugUnitTest assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Booth-Mitra-Pro-demo-apk
+          name: Booth-Mitra-Pro-v1.7.6-Debug
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 3

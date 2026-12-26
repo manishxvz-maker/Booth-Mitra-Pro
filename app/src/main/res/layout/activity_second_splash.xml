@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="28dp"
+    android:fitsSystemWindows="true" android:background="#153781">
+    <TextView android:layout_width="84dp" android:layout_height="84dp" android:gravity="center"
+        android:background="@drawable/login_brand_badge" android:text="BM" android:textSize="30sp"
+        android:textStyle="bold" android:textColor="#153781"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="Booth Mitra Pro" android:textSize="26sp" android:layout_marginTop="20dp"
+        android:textStyle="bold" android:textColor="#F4D575"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:id="@+id/second_splash_role" android:gravity="center" android:text="@string/second_splash_welcome" android:textSize="18sp"
+        android:layout_marginTop="12dp" android:textColor="#FFFFFF"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="@string/second_splash_demo" android:layout_marginTop="24dp"
+        android:textSize="13sp" android:textColor="#F4D575"/>
+</LinearLayout>

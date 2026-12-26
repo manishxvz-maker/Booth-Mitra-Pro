@@ -1,0 +1,2 @@
+# UI modules
+This directory is the single native presentation home. New Candidate/Admin/Operator screens go in their role folder, reusable cards and banners in common, entry in entry, and shared operational screens under shared. Do not add credential storage, SQLite migrations, role authorization or backend integration to a view class. Use existing checked domain APIs and shell routing. See docs/UI_SOURCE_MAP.md for inventory and migration guidance.

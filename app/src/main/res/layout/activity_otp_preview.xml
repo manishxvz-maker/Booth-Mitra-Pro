@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:fitsSystemWindows="true" android:background="#F1F5FC">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="Booth Mitra Pro" android:textSize="23sp" android:textStyle="bold" android:textColor="#153781"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:id="@+id/otp_title" android:text="@string/login_otp_title" android:textSize="26sp" android:textStyle="bold" android:textColor="#153781"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:id="@+id/otp_desc" android:text="@string/login_otp_desc" android:textColor="#253653" android:textSize="15sp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:background="@drawable/login_status" android:padding="10dp" android:text="@string/login_otp_demo" android:textColor="#76500C"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:text="@string/login_otp_destination" android:textColor="#253653" android:textSize="14sp"/>
+        <EditText android:id="@+id/otp_code" android:layout_width="match_parent" android:layout_height="64dp" android:layout_marginTop="8dp"
+            android:gravity="center" android:background="@drawable/login_field" android:hint="@string/login_otp_hint"
+            android:inputType="number" android:maxLength="6" android:enabled="false" android:saveEnabled="false"
+            android:importantForAutofill="no" android:textSize="22sp"/>
+        <TextView android:id="@+id/otp_message" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" android:textColor="#A32222" android:accessibilityLiveRegion="polite"
+            android:layout_marginTop="8dp" android:textSize="14sp"/>
+        <Button android:id="@+id/otp_fill" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="14dp"
+            android:text="@string/login_otp_fill" android:textAllCaps="false" android:textColor="#153781" android:background="@drawable/login_card"/>
+        <Button android:id="@+id/otp_verify_demo" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp"
+            android:text="@string/login_otp_verify" android:textAllCaps="false" android:textColor="#FFFFFF" android:background="@drawable/login_primary"/>
+        <Button android:id="@+id/otp_resend" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp"
+            android:text="@string/login_otp_resend" android:textAllCaps="false" android:textColor="#78849B"
+            android:enabled="false" android:background="@android:color/transparent"/>
+        <Button android:id="@+id/otp_continue_demo" android:layout_width="match_parent" android:layout_height="54dp"
+            android:layout_marginTop="12dp" android:visibility="gone" android:text="@string/login_otp_continue_demo"
+            android:textAllCaps="false" android:textColor="#FFFFFF" android:background="@drawable/login_primary"/>
+        <LinearLayout android:id="@+id/otp_reset_panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone" android:layout_marginTop="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/login_reset_new" android:textColor="#253653" android:textStyle="bold"/>
+            <EditText android:id="@+id/reset_new_password" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:background="@drawable/login_field" android:paddingStart="12dp"
+                android:inputType="textPassword" android:hint="@string/login_reset_new" android:enabled="false"
+                android:saveEnabled="false" android:importantForAutofill="no"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:text="@string/login_reset_confirm" android:textColor="#253653" android:textStyle="bold"/>
+            <EditText android:id="@+id/reset_confirm_password" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:background="@drawable/login_field" android:paddingStart="12dp"
+                android:inputType="textPassword" android:hint="@string/login_reset_confirm" android:enabled="false"
+                android:saveEnabled="false" android:importantForAutofill="no"/>
+            <Button android:id="@+id/reset_fill_demo" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="10dp" android:background="@drawable/login_card" android:text="@string/login_reset_fill"
+                android:textAllCaps="false" android:textColor="#153781"/>
+            <Button android:id="@+id/reset_save_demo" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="10dp" android:background="@drawable/login_primary" android:text="@string/login_reset_save"
+                android:textColor="#FFFFFF" android:textAllCaps="false"/>
+            <TextView android:id="@+id/reset_message" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:visibility="gone" android:accessibilityLiveRegion="polite" android:layout_marginTop="8dp" android:textSize="14sp"/>
+        </LinearLayout>
+        <Button android:id="@+id/otp_back" android:layout_width="match_parent" android:layout_height="48dp"
+            android:text="@string/login_otp_back" android:textAllCaps="false" android:textColor="#153781" android:background="@android:color/transparent"/>
+    </LinearLayout>
+</ScrollView>

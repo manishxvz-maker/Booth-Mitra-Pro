@@ -270,6 +270,7 @@ public class MainShellActivity extends Activity {
         exportFile = new Button(this); exportFile.setText("अनुमत डेमो catalogue CSV export");
         exportFile.setOnClickListener(v -> { if(!feature(DemoFeatures.Feature.PDF_EXPORT))return;pickerRole=role; Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.setType("text/csv");i.addCategory(Intent.CATEGORY_OPENABLE);i.putExtra(Intent.EXTRA_TITLE,"Pro-DEMO-centres.csv");startActivityForResult(i,CREATE_CSV); });sections[0].addView(exportFile);
         buildMasterBoxes(masterBoxes);
+        Button masterWork=new Button(this);masterWork.setText("Survey • PDF • QR — केंद्र के काम");masterWork.setOnClickListener(v->showMasterDataTools());masterBoxes.addView(masterWork);
         roles.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> parent,android.view.View v,int position,long id){
                 role=ProWorkspace.Role.values()[position];search.setText("");renderCatalogue();show(ConstituencyDemo.SEGMENT_A);refreshMapLabels();
@@ -558,7 +559,7 @@ public class MainShellActivity extends Activity {
         if(editPin!=null){editPin.setText(mapLabel(com.boothmitra.pro.workspace.MapPresentation.Label.MANUAL_PIN));editPin.setContentDescription("DEMO public centre: "+editPin.getText());}
     }
     private void openMap(){
-        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre))return;
+        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre)){Toast.makeText(this,"पहले केंद्र चुनें",Toast.LENGTH_SHORT).show();return;}
         Intent intent=new Intent(this,FieldSurveyMapActivity.class);
         intent.putExtra("centre_key",selectedCentre.key());intent.putExtra("role",role.name());
         startActivityForResult(intent,OPEN_MAP);
@@ -570,7 +571,7 @@ public class MainShellActivity extends Activity {
     }
     private void shareCentre(){
         if(!feature(DemoFeatures.Feature.SHARE))return;
-        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre))return;
+        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre)){Toast.makeText(this,"पहले केंद्र चुनें",Toast.LENGTH_SHORT).show();return;}
         Intent send=new Intent(Intent.ACTION_SEND);send.setType("text/plain");send.putExtra(Intent.EXTRA_TEXT,"DEMO सार्वजनिक केंद्र\n"+selectedCentre.display()+"\n"+centreLocation());
         try{startActivity(Intent.createChooser(send,"सार्वजनिक केंद्र की जानकारी"));database.recordCentreAction(role,selectedCentre,"CENTRE_SHARE_CHOOSER");}catch(RuntimeException e){Toast.makeText(this,"शेयर विकल्प या audit उपलब्ध नहीं",Toast.LENGTH_SHORT).show();}
     }
@@ -602,7 +603,7 @@ public class MainShellActivity extends Activity {
     }
     private void choosePrintPreset(){
         if(!feature(DemoFeatures.Feature.PDF_EXPORT))return;
-        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre))return;
+        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre)){Toast.makeText(this,"पहले केंद्र चुनें",Toast.LENGTH_SHORT).show();return;}
         final String key=selectedCentre.key();final ProWorkspace.Role current=role;
         new AlertDialog.Builder(this).setTitle("डेमो A4 लेआउट चुनें").setItems(PrintPresets.LABELS,(d,i)->{
             if(selectedCentre==null||role!=current||!selectedCentre.key().equals(key))return;
@@ -612,7 +613,7 @@ public class MainShellActivity extends Activity {
     }
     private void openFacilitySurvey(){
         if(role!=ProWorkspace.Role.CANDIDATE&&!feature(DemoFeatures.Feature.FACILITY))return;
-        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre))return;
+        if(selectedCentre==null||!ProWorkspace.allowedDemo(role,selectedCentre)){Toast.makeText(this,"पहले केंद्र चुनें",Toast.LENGTH_SHORT).show();return;}
         final ProWorkspace.Role selectedRole=role;final ProWorkspace.Centre c=selectedCentre;final String revision=database.latestFacilityId(role,c);
         LinearLayout form=new LinearLayout(this);form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(12),dp(8),dp(12),dp(8));
         TextView history=new TextView(this);String past=database.facilityHistory(role,c);

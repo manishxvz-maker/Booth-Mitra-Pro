@@ -31,6 +31,10 @@
                 android:background="@drawable/login_status" android:padding="10dp" android:layout_marginTop="14dp"
                 android:text="@string/login_status_text" android:textColor="#76500C"
                 android:textStyle="bold" android:textSize="12sp"/>
+            <Button android:id="@+id/login_demo" android:layout_width="match_parent" android:layout_height="54dp"
+                android:background="@drawable/login_primary" android:backgroundTint="@null"
+                android:text="@string/login_demo_text" android:textAllCaps="false" android:textSize="16sp"
+                android:textStyle="bold" android:textColor="#FFFFFF"/>
 
             <RadioGroup android:id="@+id/login_method" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:checkedButton="@id/login_method_email" android:layout_marginTop="14dp"
@@ -87,10 +91,6 @@
                 android:textColor="#56647D" android:layout_marginTop="6dp"/>
             <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp"
                 android:layout_marginBottom="14dp" android:background="#DCE3F0"/>
-            <Button android:id="@+id/login_demo" android:layout_width="match_parent" android:layout_height="54dp"
-                android:background="@drawable/login_primary" android:backgroundTint="@null"
-                android:text="@string/login_demo_text" android:textAllCaps="false" android:textSize="16sp"
-                android:textStyle="bold" android:textColor="#FFFFFF"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:gravity="center" android:layout_marginTop="10dp" android:textSize="12sp"
                 android:textColor="#56647D" android:id="@+id/login_note" android:text="@string/login_note_text"/>

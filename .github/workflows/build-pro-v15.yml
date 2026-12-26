@@ -26,8 +26,7 @@ jobs:
         run: |
           python3 docs/sqlite-prototype/test_v4_preservation.py
           python3 docs/sqlite-prototype/test_public-centre.py
-          node web/test-model.js
-          node web/test-entry.js
+          (cd web && node test-model.js && node test-entry.js)
           cd backend/aggregate-reference
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
       - name: Test and assemble Debug

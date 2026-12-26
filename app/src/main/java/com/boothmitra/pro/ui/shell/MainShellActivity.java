@@ -141,6 +141,7 @@ public class MainShellActivity extends Activity {
     @Override protected void onDestroy() {
         entryHandler.removeCallbacks(splashNext);
         entryHandler.removeCallbacks(demoSplashNext);
+        if(database!=null)database.close();
         super.onDestroy();
     }
 
@@ -643,7 +644,6 @@ public class MainShellActivity extends Activity {
                 }catch(RuntimeException ex){Toast.makeText(this,"सही डेमो निर्देशांक दर्ज करें।",Toast.LENGTH_SHORT).show();}
             }).show();
     }
-    @Override protected void onDestroy(){if(database!=null)database.close();super.onDestroy();}
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if(request==MASTER_CANDIDATE_PREVIEW||request==MASTER_AI_PREVIEW){

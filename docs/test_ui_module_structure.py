@@ -27,3 +27,12 @@ assert 'private final NeutralSurveyStore store;' in (base/'survey/NeutralSurveyU
 for folder in ('entry','master','candidate','admin','operator','workspace','shared','common','shell'):
  assert (base/'ui'/folder).is_dir()
 print('PASS: UI module/file packages, stable launcher, all manifest activity targets, internal exports, shared cards, domain store boundary')
+
+# Guard compile regressions seen on the first organized-source Android CI run.
+shell=(base/'ui/shell/MainShellActivity.java').read_text()
+assert len(re.findall(r'void\s+onDestroy\s*\(',shell)) == 1
+assert 'entryHandler.removeCallbacks(splashNext)' in shell and 'entryHandler.removeCallbacks(demoSplashNext)' in shell
+assert 'if(database!=null)database.close()' in shell
+assert 'import com.boothmitra.pro.map.*;' not in (base/'ui/shared/map/FieldSurveyMapActivity.java').read_text()
+assert 'setTextAllCaps(' not in (base/'ui/entry/QrLoginUiPreviewActivity.java').read_text()
+print('PASS: merged lifecycle cleanup, moved map package and Android Button API')

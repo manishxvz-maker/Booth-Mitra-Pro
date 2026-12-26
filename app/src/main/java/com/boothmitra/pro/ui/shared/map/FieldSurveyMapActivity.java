@@ -1,6 +1,5 @@
 package com.boothmitra.pro.ui.shared.map;
 
-import com.boothmitra.pro.map.*;
 import com.boothmitra.pro.*;
 
 import android.app.Activity;

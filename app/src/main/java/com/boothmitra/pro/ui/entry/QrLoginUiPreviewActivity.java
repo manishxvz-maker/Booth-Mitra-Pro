@@ -59,7 +59,7 @@ public final class QrLoginUiPreviewActivity extends Activity {
         v.setPadding(0,dp(8),0,dp(8));body.addView(v);return v;
     }
     private void button(String label,Runnable action){
-        Button b=new Button(this);b.setText(label);b.setTextColor(Color.WHITE);b.setTextAllCaps(false);b.setBackgroundResource(R.drawable.login_primary);
+        Button b=new Button(this);b.setText(label);b.setTextColor(Color.WHITE);b.setAllCaps(false);b.setBackgroundResource(R.drawable.login_primary);
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(54));p.topMargin=dp(12);body.addView(b,p);b.setOnClickListener(v->action.run());
     }
     private void placeholder(String value) {

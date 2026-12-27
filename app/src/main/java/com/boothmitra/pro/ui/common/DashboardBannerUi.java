@@ -25,6 +25,6 @@ public final class DashboardBannerUi {
         title.setTypeface(null, Typeface.BOLD);title.setGravity(android.view.Gravity.CENTER);
         title.setPadding(dp(16),dp(8),dp(16),dp(8));
         banner.addView(title,new android.widget.FrameLayout.LayoutParams(-1,-1));
-        root.addView(banner,new LinearLayout.LayoutParams(-1,dp(104)));
+        root.addView(banner,new LinearLayout.LayoutParams(-1,dp(72)));
     }
 }

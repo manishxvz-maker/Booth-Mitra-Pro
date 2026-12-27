@@ -270,10 +270,13 @@ public class MainShellActivity extends Activity {
         exportFile = new Button(this); exportFile.setText("अनुमत डेमो catalogue CSV export");
         exportFile.setOnClickListener(v -> { if(!feature(DemoFeatures.Feature.PDF_EXPORT))return;pickerRole=role; Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.setType("text/csv");i.addCategory(Intent.CATEGORY_OPENABLE);i.putExtra(Intent.EXTRA_TITLE,"Pro-DEMO-centres.csv");startActivityForResult(i,CREATE_CSV); });sections[0].addView(exportFile);
         buildMasterBoxes(masterBoxes);
-        Button masterWork=new Button(this);masterWork.setText("Survey • PDF • QR — केंद्र के काम");masterWork.setOnClickListener(v->showMasterDataTools());masterBoxes.addView(masterWork);
+        Button masterWork=new Button(this);masterWork.setText("Survey • PDF • QR — केंद्र के काम");masterWork.setOnClickListener(v->showMasterDataTools());masterWork.setAllCaps(false);masterWork.setTextSize(15);masterWork.setTextColor(Color.WHITE);masterWork.setBackgroundResource(R.drawable.login_primary);masterWork.setBackgroundTintList(null);LinearLayout.LayoutParams workParams=new LinearLayout.LayoutParams(-1,dp(54));workParams.setMargins(dp(4),dp(8),dp(4),dp(4));masterBoxes.addView(masterWork,workParams);
+        Button candidateHome=new Button(this);candidateHome.setText("Candidate Dashboard — डेमो");candidateHome.setVisibility(android.view.View.GONE);
+        android.view.ViewGroup rolesParent=(android.view.ViewGroup)roles.getParent();rolesParent.addView(candidateHome,rolesParent.indexOfChild(roles)+1);
+        candidateHome.setOnClickListener(v->{Intent i=new Intent(this,com.boothmitra.pro.ui.candidate.CandidateDashboardActivity.class);i.putExtra("fixture_role",role.name());startActivity(i);});
         roles.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> parent,android.view.View v,int position,long id){
-                role=ProWorkspace.Role.values()[position];search.setText("");renderCatalogue();show(ConstituencyDemo.SEGMENT_A);refreshMapLabels();
+                role=ProWorkspace.Role.values()[position];candidateHome.setVisibility(role==ProWorkspace.Role.CANDIDATE?android.view.View.VISIBLE:android.view.View.GONE);search.setText("");renderCatalogue();show(ConstituencyDemo.SEGMENT_A);refreshMapLabels();
                 candidateManageTeam.setVisibility(role==ProWorkspace.Role.CANDIDATE?android.view.View.VISIBLE:android.view.View.GONE);
                 boolean masterRole=role==ProWorkspace.Role.MASTER_ADMIN;
                 masterBoxes.setVisibility(masterRole?android.view.View.VISIBLE:android.view.View.GONE);

@@ -52,7 +52,7 @@ public final class MasterCandidatePreviewActivity extends Activity {
         body=new LinearLayout(this);body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(18),dp(18),dp(18),dp(18));body.setBackgroundColor(0xffF1F5FC);
         scroll.addView(body);
         TextView banner=label("Booth Mitra Pro\nMASTER ADMIN • DEMO",22,GOLD,true);
-        banner.setGravity(Gravity.CENTER);banner.setBackgroundColor(BLUE);banner.setPadding(dp(8),dp(22),dp(8),dp(22));
+        banner.setGravity(Gravity.CENTER);banner.setBackgroundColor(BLUE);banner.setPadding(dp(8),dp(12),dp(8),dp(12));
         label(title,23,BLUE,true);label("काल्पनिक configuration • कोई वास्तविक account नहीं",12,0xff76500C,true);
         setContentView(scroll);
     }
@@ -63,11 +63,15 @@ public final class MasterCandidatePreviewActivity extends Activity {
     private void button(String title,Runnable action){
         Button b=new Button(this);b.setText(title);b.setAllCaps(false);b.setTextColor(BLUE);b.setTextSize(15);
         b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);b.setPadding(dp(14),dp(10),dp(14),dp(10));
-        b.setMinHeight(dp(76));b.setBackgroundResource(R.drawable.login_card);
-        int icon=title.contains("AI")||title.contains("Chat")?R.drawable.master_icon_ai:
-            title.contains("Design")||title.contains("Permission")||title.contains("Workspace")?R.drawable.master_icon_settings:R.drawable.master_icon_candidate;
-        b.setCompoundDrawablesWithIntrinsicBounds(icon,0,0,0);b.setCompoundDrawablePadding(dp(10));
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(10);body.addView(b,p);
+        b.setBackgroundResource(R.drawable.login_card);
+        boolean back="वापस".equals(title);
+        int icon=title.startsWith("Candidate ")||title.startsWith("नया Candidate")?R.drawable.master_icon_candidate:
+            title.contains("AI")||title.contains("Chat")?R.drawable.master_icon_ai:
+            title.contains("War Room")?R.drawable.master_icon_app_diagnostic:
+            title.contains("Design")||title.contains("Permission")||title.contains("Workspace")||title.contains("role")?R.drawable.master_icon_settings:R.drawable.master_icon_candidate;
+        if(back){b.setGravity(Gravity.CENTER);b.setMinHeight(dp(52));b.setMinimumHeight(dp(52));}
+        else{b.setMinimumHeight(dp(64));b.setMinHeight(dp(64));b.setCompoundDrawablesWithIntrinsicBounds(icon,0,0,0);b.setCompoundDrawablePadding(dp(12));}
+        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(8);body.addView(b,p);
         b.setOnClickListener(v->{if(masterPreviewAllowed)action.run();});
     }
     private void list(){
